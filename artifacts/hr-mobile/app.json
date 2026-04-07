@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "HireReel",
+    "slug": "hr-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "hr-mobile",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F0EEFF"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.hirereel.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "HireReel uses the camera to record your WorkShot video.",
+        "NSMicrophoneUsageDescription": "HireReel uses the microphone to record audio for your WorkShot.",
+        "NSPhotoLibraryUsageDescription": "HireReel accesses your photo library so you can pick a video for your WorkShot.",
+        "NSPhotoLibraryAddUsageDescription": "HireReel saves recorded videos to your photo library."
+      }
+    },
+    "android": {
+      "package": "com.hirereel.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-web-browser",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "HireReel uses the camera to record your WorkShot video.",
+          "microphonePermission": "HireReel uses the microphone to record audio for your WorkShot.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow HireReel to access your photos and videos.",
+          "savePhotosPermission": "Allow HireReel to save videos to your library.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow HireReel to access your photos for cover images."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
